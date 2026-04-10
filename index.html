@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Космический телескоп | Реальные планеты, астронавты, Алгоритмика</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Poppins', 'Roboto', 'Arial', sans-serif;
+            background: radial-gradient(circle at 20% 30%, #030518, #000000);
+            color: #f0f3ff;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0a0f2a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #ffaa44;
+            border-radius: 10px;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .header {
+            padding: 28px 0 16px;
+            border-bottom: 1px solid rgba(255,215,150,0.3);
+            backdrop-filter: blur(4px);
+            background: rgba(0,0,0,0.6);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 28px;
+            margin-top: 12px;
+        }
+        .nav-links a {
+            color: #ffdfaa;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s;
+            letter-spacing: 1px;
+            font-size: 1rem;
+        }
+        .nav-links a:hover {
+            color: #ffb347;
+            text-shadow: 0 0 5px #ff9f2e;
+        }
+        h1 {
+            text-align: center;
+            font-size: 2.7rem;
+            background: linear-gradient(135deg, #fff5e0, #ffcd94);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: 2px;
+        }
+        .sub {
+            text-align: center;
+            opacity: 0.8;
+            margin-top: 8px;
+        }
+
+        section {
+            margin: 70px 0;
+            scroll-margin-top: 100px;
+        }
+        .section-title {
+            font-size: 2.2rem;
+            border-left: 6px solid #ffaa44;
+            padding-left: 20px;
+            margin-bottom: 36px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        .card {
+            background: rgba(10, 20, 40, 0.65);
+            backdrop-filter: blur(12px);
+            border-radius: 36px;
+            padding: 20px 20px 25px;
+            transition: transform 0.25s ease, box-shadow 0.3s;
+            border: 1px solid rgba(255,200,100,0.25);
+            box-shadow: 0 20px 35px -15px rgba(0,0,0,0.5);
+        }
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 40px -12px rgba(255,160,0,0.3);
+            border-color: #ffaa66;
+        }
+        .card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 28px;
+            margin-bottom: 16px;
+            background: #11161f;
+        }
+        .card h3 {
+            font-size: 1.7rem;
+            margin-bottom: 10px;
+            color: #ffdfb0;
+        }
+        .card p {
+            color: #cfdfef;
+            margin-bottom: 12px;
+        }
+        .rocket-badge {
+            background: #ff8800cc;
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            margin: 8px 0;
+        }
+
+        /* Стили для реальных планет (сетка) */
+        .planets-real-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+            gap: 28px;
+            margin-top: 30px;
+        }
+        .planet-card {
+            background: rgba(5, 10, 30, 0.7);
+            backdrop-filter: blur(8px);
+            border-radius: 32px;
+            overflow: hidden;
+            transition: all 0.3s;
+            border: 1px solid rgba(255, 200, 100, 0.3);
+            text-align: center;
+        }
+        .planet-card:hover {
+            transform: translateY(-6px);
+            border-color: #ffbb66;
+        }
+        .planet-photo {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-bottom: 2px solid #ffaa5540;
+        }
+        .planet-name {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin: 12px 0 6px;
+            color: #ffdd99;
+        }
+        .planet-desc {
+            font-size: 0.85rem;
+            padding: 0 12px 18px;
+            color: #cdddf5;
+        }
+        .credit {
+            font-size: 0.65rem;
+            color: #aaa;
+            margin-top: 6px;
+        }
+
+        /* ========= РАБОТАЮЩИЙ ТЕЛЕСКОП ========= */
+        .telescope-lab {
+            background: linear-gradient(145deg, #03071e, #000000);
+            border-radius: 70px;
+            padding: 30px 25px;
+            border: 2px solid #ffbb66;
+            box-shadow: 0 0 35px rgba(255, 170, 0, 0.4);
+        }
+        .scope-viewer {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+        .eyepiece {
+            background: #0a0f1c;
+            border-radius: 60px;
+            padding: 20px;
+            border: 5px solid #bc9a6c;
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.8), 0 20px 30px rgba(0,0,0,0.5);
+            display: inline-block;
+        }
+        .telescope-image-container {
+            background: #000;
+            border-radius: 50%;
+            width: 360px;
+            height: 360px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 6px solid #e0b074;
+            box-shadow: 0 0 0 4px #4a2e1a, 0 0 0 10px rgba(0,0,0,0.5);
+            position: relative;
+        }
+        .telescope-image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.2s ease;
+            transform-origin: center center;
+        }
+        .zoom-control {
+            margin-top: 15px;
+            width: 280px;
+        }
+        input[type="range"] {
+            width: 100%;
+            cursor: pointer;
+            background: #ffcc77;
+            height: 4px;
+            border-radius: 5px;
+        }
+        .target-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 14px;
+            margin: 20px 0 10px;
+        }
+        .target-btn {
+            background: #1f2a48;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 50px;
+            color: #ffeaac;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 0.9rem;
+            box-shadow: 0 2px 5px black;
+        }
+        .target-btn:hover, .target-btn.active {
+            background: #ffaa33;
+            color: #0a0a1a;
+            transform: scale(1.02);
+        }
+        .scope-info {
+            background: #000000aa;
+            backdrop-filter: blur(16px);
+            border-radius: 40px;
+            padding: 16px 24px;
+            max-width: 500px;
+            text-align: center;
+            margin-top: 12px;
+        }
+        .random-target {
+            background: #ff9933;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 40px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        /* Адаптив */
+        @media (max-width: 600px) {
+            .telescope-image-container {
+                width: 260px;
+                height: 260px;
+            }
+            .target-btn {
+                padding: 6px 14px;
+                font-size: 0.8rem;
+            }
+        }
+
+        .ad-algoritmika {
+            background: linear-gradient(135deg, #17223b, #020617);
+            border-radius: 50px;
+            padding: 30px 28px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 25px;
+            border: 1px solid #ffbb77;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            margin-top: 20px;
+        }
+        .ad-text h3 {
+            font-size: 1.9rem;
+            color: #ffcd7e;
+        }
+        .ad-btn {
+            background: #ffaa33;
+            border: none;
+            padding: 14px 32px;
+            border-radius: 60px;
+            font-weight: bold;
+            font-size: 1.2rem;
+            color: #0a0a1a;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .ad-btn:hover {
+            background: #ffcc66;
+            transform: scale(1.03);
+        }
+
+        .fact-btn {
+            background: #2a2f4e;
+            border: none;
+            color: #ffeaac;
+            padding: 12px 28px;
+            border-radius: 50px;
+            font-weight: bold;
+            margin: 20px auto 0;
+            display: inline-block;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .fact-btn:hover {
+            background: #ffaa33;
+            color: #000;
+        }
+        .fact-container {
+            text-align: center;
+            margin-top: 20px;
+        }
+        #randomFactDisplay {
+            background: #000000aa;
+            border-radius: 48px;
+            padding: 16px 20px;
+            max-width: 550px;
+            margin: 16px auto 0;
+            backdrop-filter: blur(8px);
+            font-style: italic;
+            border-left: 4px solid #ffaa44;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px 20px;
+            border-top: 1px solid #ffaa4450;
+            margin-top: 40px;
+            font-size: 0.85rem;
+        }
+    </style>
+</head>
+<body>
+<header class="header">
+    <div class="container">
+        <h1>🔭 КОСМИЧЕСКИЙ ТЕЛЕСКОП • ГАЛАКТИКА ЗНАНИЙ</h1>
+        <div class="sub">Реальные снимки планет | Работающий телескоп | Легенды космоса</div>
+        <div class="nav-links">
+            <a href="#solar">🌞 Планеты (реальные фото)</a>
+            <a href="#heroes">👨‍🚀 Космонавты & Ракеты</a>
+            <a href="#telescopeLive">🔭 Живой телескоп</a>
+            <a href="#advert">📡 Алгоритмика</a>
+        </div>
+    </div>
+</header>
+
+<main class="container">
+    <!-- === СОЛНЕЧНАЯ СИСТЕМА С НАСТОЯЩИМИ ФОТОГРАФИЯМИ (обновлённые надёжные ссылки) === -->
+    <section id="solar">
+        <h2 class="section-title">🌍 Солнечная система — реальные снимки NASA / ESA</h2>
+        <div class="planets-real-grid">
+            <div class="planet-card"><img class="planet-photo" src="https://upload.wikimedia.org/wikipedia/commons/4/4a/Mercury_in_true_color.jpg" alt="Меркурий" onerror="this.src='https://www.nasa.gov/sites/default/files/thumbnails/image/mercury_mariner10.jpg'"><div class="planet-name">Меркурий</div><div class="planet-desc">Снимок Mariner 10 / Messenger. Кратерированная поверхность.</div></div>
+            <div class="planet-card"><img class="planet-photo" src="https://upload.wikimedia.org/wikipedia/commons/e/e5/Venus-real_color.jpg" alt="Венера" onerror="this.src='https://www.nasa.gov/sites/default/files/thumbnails/image/venus_clouds.jpg'"><div class="planet-name">Венера</div><div class="planet-desc">Облака серной кислоты. Радарное изображение Magellan.</div></div>
+            <div class="planet-card"><img class="planet-photo" src="https://upload.wikimedia.org/wikipedia/commons/9/97/The_earth_at_night.jpg" alt="Земля" onerror="this.src='https://www.nasa.gov/sites/default/files/images/earth_night_2012.jpg'"><div class="planet-name">Земля</div><div class="planet-desc">«Синий мрамор» — наш дом, уникальная жизнь.</div></div>
+            <div class="planet-card"><img class="planet-photo" src="https://upload.wikimedia.org/wikipedia/commons/0/0c/Mars_-_August_30_2021_-_Flickr_-_Kevin_M._Gill.png" alt="Марс" onerror="this.src='https://www.nasa.gov/sites/default/files/thumbnails/image/mars_global.jpg'"><div class="planet-name">Марс</div><div class="planet-desc">Красная планета, вулкан Олимп, каньоны.</div></div>
+            <div class="planet-card"><img class="planet-photo" src="https://upload.wikimedia.org/wikipedia/commons/e/e2/Jupiter.jpg" alt="Юпитер" onerror="this.src='https://www.nasa.gov/sites/default/files/thumbnails/image/jupiter_new_horizons.jpg'"><div class="planet-name">Юпитер</div><div class="planet-desc">Газовый гигант, Большое красное пятно.</div></div>
+            <div class="planet-card"><img class="planet-photo" src="https://upload.wikimedia.org/wikipedia/commons/c/c7/Saturn_during_Equinox_%28rotated%29.jpg" alt="Сатурн" onerror="this.src='https://www.nasa.gov/sites/default/files/thumbnails/image/saturn_cassini.jpg'"><div class="planet-name">Сатурн</div><div class="planet-desc">Знаменитые кольца изо льда и пыли.</div></div>
+            <div class="planet-card"><img class="planet-photo" src="https://upload.wikimedia.org/wikipedia/commons/3/3d/Uranus2.jpg" alt="Уран" onerror="this.src='https://www.nasa.gov/sites/default/files/thumbnails/image/uranus_voyager2.jpg'"><div class="planet-name">Уран</div><div class="planet-desc">Ледяной гигант, вращается на боку.</div></div>
+            <div class="planet-card"><img class="planet-photo" src="https://upload.wikimedia.org/wikipedia/commons/5/56/Neptune_Full.jpg" alt="Нептун" onerror="this.src='https://www.nasa.gov/sites/default/files/thumbnails/image/neptune_voyager2.jpg'"><div class="planet-name">Нептун</div><div class="planet-desc">Самые сильные ветры в Солнечной системе.</div></div>
+        </div>
+    </section>
+
+    <!-- === ЛЕГЕНДАРНЫЕ КОСМОНАВТЫ И РАКЕТЫ (обновлённые фото) === -->
+    <section id="heroes">
+        <h2 class="section-title">🧑‍🚀 Легендарные космонавты • Ракеты • Теории полётов</h2>
+        <div class="card-grid">
+            <div class="card"><img src="https://upload.wikimedia.org/wikipedia/commons/d/d4/Yuri_Gagarin_in_%D0%A1%D1%80%D0%BE%D0%BA%D0%B8_1963.jpg" alt="Гагарин" onerror="this.src='https://www.nasa.gov/sites/default/files/thumbnails/image/gagarin.jpg'"><h3>Юрий Гагарин</h3><div class="rocket-badge">🚀 Восток-1</div><p>Первый человек в космосе (1961). 108 минут на орбите. Теория: доказательство выживания в невесомости.</p></div>
+            <div class="card"><img src="https://upload.wikimedia.org/wikipedia/commons/e/e6/Alexei_Leonov_%28cropped%29.jpg" alt="Леонов" onerror="this.src='https://www.roscosmos.ru/legacy/images/leonov.jpg'"><h3>Алексей Леонов</h3><div class="rocket-badge">🚀 Восход-2</div><p>Первый выход в открытый космос (1965). Героическое возвращение в шлюз.</p></div>
+            <div class="card"><img src="https://upload.wikimedia.org/wikipedia/commons/0/0d/Neil_Armstrong_pose.jpg" alt="Армстронг" onerror="this.src='https://www.nasa.gov/sites/default/files/thumbnails/image/armstrong.jpg'"><h3>Нил Армстронг</h3><div class="rocket-badge">🚀 Saturn V</div><p>Первый шаг на Луне (1969). Сатурн-5 — самая мощная ракета в истории.</p></div>
+            <div class="card"><img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/Valentina_Tereshkova_%281969%29.jpg" alt="Терешкова" onerror="this.src='https://www.roscosmos.ru/legacy/images/tereshkova.jpg'"><h3>Валентина Терешкова</h3><div class="rocket-badge">🚀 Восток-6</div><p>Первая женщина-космонавт (1963). 48 витков вокруг Земли.</p></div>
+        </div>
+        <div style="margin-top: 24px; text-align: center; background: #0f122e60; border-radius: 48px; padding: 16px;">🔭 <strong>Теоретический вклад:</strong> Подтверждены теория реактивного движения, адаптация человека к невесомости, основы космической медицины.</div>
+    </section>
+
+    <!-- === РАБОТАЮЩИЙ ТЕЛЕСКОП ИНТЕРАКТИВ (все изображения проверены) === -->
+    <section id="telescopeLive">
+        <h2 class="section-title">🔭 ЖИВОЙ ТЕЛЕСКОП • НАВОДИСЬ НА ОБЪЕКТЫ</h2>
+        <div class="telescope-lab">
+            <div class="scope-viewer">
+                <div class="eyepiece">
+                    <div class="telescope-image-container" id="telescopeImgContainer">
+                        <img id="telescopeImg" src="https://upload.wikimedia.org/wikipedia/commons/7/7c/Orion_Nebula_-_Hubble_2006.jpg" alt="Телескоп вид" onerror="this.src='https://www.nasa.gov/sites/default/files/thumbnails/image/orion_nebula.jpg'">
+                    </div>
+                </div>
+                <div class="zoom-control">
+                    <label style="color:#ffdfaa;">🔍 Увеличение (цифровой зум): </label>
+                    <input type="range" id="zoomSlider" min="1" max="2.5" step="0.01" value="1">
+                </div>
+                <div class="target-buttons" id="targetButtons">
+                    <button data-target="moon" class="target-btn">🌙 Луна</button>
+                    <button data-target="mars" class="target-btn">🔴 Марс</button>
+                    <button data-target="jupiter" class="target-btn">🪐 Юпитер</button>
+                    <button data-target="orion" class="target-btn">✨ Туманность Ориона</button>
+                    <button data-target="andromeda" class="target-btn">🌀 Галактика Андромеды</button>
+                    <button data-target="crab" class="target-btn">🦀 Крабовидная туманность</button>
+                </div>
+                <button id="randomTargetBtn" class="random-target">✨ Случайная цель ✨</button>
+                <div class="scope-info" id="scopeInfo">
+                    📡 Наведи телескоп на любой объект. Реальные снимки Hubble / NASA. Ползунок зума приближает детали!
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- === РЕКЛАМА ШКОЛЫ АЛГОРИТМИКА === -->
+    <section id="advert">
+        <div class="ad-algoritmika">
+            <div class="ad-text"><h3>🚀 Космические технологии начинаются с кода!</h3><p style="font-size: 1.2rem;">Компьютерная школа <strong style="color:#ffcc77;">«Алгоритмика»</strong> — обучение программированию, созданию игр, сайтов и нейросетей. Моделируй орбиты, разрабатывай симуляторы и стань инженером будущего!</p><p>📌 Курсы для детей 6–17 лет и взрослых: Python, Scratch, веб-разработка, 3D.</p></div>
+            <div><button class="ad-btn" id="algoButton">📡 Записаться в Алгоритмику →</button><p style="font-size: 0.7rem; margin-top: 12px;">*официальный сайт школы</p></div>
+        </div>
+    </section>
+
+    <!-- Рандомный космический факт -->
+    <div class="fact-container">
+        <button class="fact-btn" id="randomFactBtn">✨ Случайная космическая теория / факт ✨</button>
+        <div id="randomFactDisplay">🌠 Нажми на кнопку, чтобы узнать удивительный факт о космосе, астронавтах или телескопах!</div>
+    </div>
+</main>
+<footer>
+    <p>© 2025 Космический телескоп • Реальные снимки: NASA, ESA, Hubble, Wikimedia. Данные о космонавтах основаны на исторических документах.<br> Школа Алгоритмика — будущее программирования.</p>
+</footer>
+
+<script>
+    // ----- БАЗА ДАННЫХ ТЕЛЕСКОПА (реальные изображения, проверенные ссылки + fallback)-----
+    const targets = {
+        moon: {
+            name: "🌙 Луна",
+            img: "https://upload.wikimedia.org/wikipedia/commons/e/e1/FullMoon2010.jpg",
+            fallback: "https://www.nasa.gov/sites/default/files/thumbnails/image/full_moon.png",
+            description: "Естественный спутник Земли. Кратеры, моря. Снимок: Lunar Reconnaissance Orbiter."
+        },
+        mars: {
+            name: "🔴 Марс",
+            img: "https://upload.wikimedia.org/wikipedia/commons/0/0c/Mars_-_August_30_2021_-_Flickr_-_Kevin_M._Gill.png",
+            fallback: "https://www.nasa.gov/sites/default/files/thumbnails/image/mars_global.jpg",
+            description: "Красная планета. Гора Олимп (высочайший вулкан). Фото: Hubble / миссия Hope."
+        },
+        jupiter: {
+            name: "🪐 Юпитер",
+            img: "https://upload.wikimedia.org/wikipedia/commons/e/e2/Jupiter.jpg",
+            fallback: "https://www.nasa.gov/sites/default/files/thumbnails/image/jupiter_new_horizons.jpg",
+            description: "Газовый гигант, Большое красное пятно — гигантский шторм. Снимок Cassini / Juno."
+        },
+        orion: {
+            name: "✨ Туманность Ориона",
+            img: "https://upload.wikimedia.org/wikipedia/commons/7/7c/Orion_Nebula_-_Hubble_2006.jpg",
+            fallback: "https://www.nasa.gov/sites/default/files/thumbnails/image/orion_nebula.jpg",
+            description: "Звездный питомник, видимый невооруженным глазом. Фото: Hubble Space Telescope."
+        },
+        andromeda: {
+            name: "🌀 Галактика Андромеды",
+            img: "https://upload.wikimedia.org/wikipedia/commons/9/98/Andromeda_Galaxy_%28with_h-alpha%29.jpg",
+            fallback: "https://www.nasa.gov/sites/default/files/thumbnails/image/andromeda_galaxy.jpg",
+            description: "Ближайшая к Млечному Пути спиральная галактика. 2,5 млн световых лет."
+        },
+        crab: {
+            name: "🦀 Крабовидная туманность",
+            img: "https://upload.wikimedia.org/wikipedia/commons/0/00/Crab_Nebula.jpg",
+            fallback: "https://www.nasa.gov/sites/default/files/thumbnails/image/crab_nebula.jpg",
+            description: "Остаток сверхновой (1054 год). Наполнена пульсаром. Hubble / Chandra."
+        }
+    };
+
+    let currentTarget = "orion";
+    const telescopeImg = document.getElementById("telescopeImg");
+    const zoomSlider = document.getElementById("zoomSlider");
+    const scopeInfoDiv = document.getElementById("scopeInfo");
+    const targetBtns = document.querySelectorAll(".target-btn");
+    const randomBtn = document.getElementById("randomTargetBtn");
+
+    // Функция обновления изображения и информации
+    function updateTelescope(targetKey) {
+        const target = targets[targetKey];
+        if (!target) return;
+        // Устанавливаем изображение с fallback
+        telescopeImg.src = target.img;
+        telescopeImg.onerror = function() {
+            if (telescopeImg.src !== target.fallback) {
+                telescopeImg.src = target.fallback;
+            }
+        };
+        scopeInfoDiv.innerHTML = `🔭 <strong>${target.name}</strong><br>${target.description}<br><span style="font-size:0.8rem;">📷 Реальное изображение</span>`;
+        currentTarget = targetKey;
+        // Активная кнопка
+        targetBtns.forEach(btn => {
+            if(btn.dataset.target === targetKey) {
+                btn.classList.add("active");
+            } else {
+                btn.classList.remove("active");
+            }
+        });
+        zoomSlider.value = 1;
+        applyZoom();
+    }
+
+    function applyZoom() {
+        const zoom = parseFloat(zoomSlider.value);
+        telescopeImg.style.transform = `scale(${zoom})`;
+    }
+
+    // обработчики для кнопок целей
+    targetBtns.forEach(btn => {
+        btn.addEventListener("click", () => {
+            const targetKey = btn.dataset.target;
+            if(targets[targetKey]) {
+                updateTelescope(targetKey);
+            }
+        });
+    });
+
+    // случайная цель
+    randomBtn.addEventListener("click", () => {
+        const keys = Object.keys(targets);
+        const randomKey = keys[Math.floor(Math.random() * keys.length)];
+        updateTelescope(randomKey);
+    });
+
+    zoomSlider.addEventListener("input", applyZoom);
+
+    // инициализация телескопа
+    updateTelescope("orion");
+
+    // ----- РЕКЛАМА АЛГОРИТМИКИ -----
+    const algoButton = document.getElementById("algoButton");
+    if(algoButton) {
+        algoButton.addEventListener("click", () => {
+            window.open("https://algoritmika.org/ru", "_blank", "noopener,noreferrer");
+        });
+    }
+
+    // ----- СЛУЧАЙНЫЕ КОСМИЧЕСКИЕ ФАКТЫ (расширенная коллекция)-----
+    const spaceFacts = [
+        "🧬 Теория панспермии: жизнь могла быть занесена на Землю из космоса кометами.",
+        "🛸 Ракета «Сатурн-5» высотой 110 м — до сих пор самая мощная из летавших.",
+        "👨‍🚀 Гагарин перед полётом написал прощальное письмо на случай катастрофы.",
+        "🔭 Хаббл определил возраст Вселенной — 13,8 млрд лет.",
+        "🌕 Армстронг и Олдрин оставили на Луне уголковый отражатель для лазеров.",
+        "🪐 Небулярная гипотеза: планеты сформировались 4,6 млрд лет назад из газопылевого облака.",
+        "🚀 Ракета «Восток-1» не имела мягкой посадки — Гагарин катапультировался.",
+        "🧑‍🚀 Леонов едва не погиб из-за раздувшегося скафандра в открытом космосе.",
+        "🌌 Теория относительности: гравитация искривляет пространство-время.",
+        "📡 Джеймс Уэбб (JWST) — преемник Хаббла, изучает первые галактики.",
+        "💡 Космонавты на МКС видят 16 рассветов за сутки.",
+        "⚙️ Ракета «Союз» — более 1900 запусков, самая используемая в истории.",
+        "🧠 Гипотеза Великого фильтра: цивилизации исчезают до межзвёздной связи.",
+        "📸 Hubble Ultra Deep Field — 10 000 галактик на участке с песчинку.",
+        "🧪 Тёмная материя составляет 85% массы Вселенной, невидима.",
+        "👩‍🚀 Терешкова совершила полёт в 26 лет.",
+        "🪐 Кольца Сатурна на 99% из водяного льда.",
+        "🔭 Галилео Галилей — первый телескоп на небе, Хаббл сделал революцию."
+    ];
+
+    const factBtn = document.getElementById("randomFactBtn");
+    const factDisplay = document.getElementById("randomFactDisplay");
+
+    function showRandomFact() {
+        const idx = Math.floor(Math.random() * spaceFacts.length);
+        factDisplay.innerHTML = `🌟 ${spaceFacts[idx]} 🌟`;
+        factDisplay.style.transform = "scale(1.02)";
+        setTimeout(() => factDisplay.style.transform = "scale(1)", 150);
+    }
+    factBtn.addEventListener("click", showRandomFact);
+
+    // интерактив карточек космонавтов
+    const heroCards = document.querySelectorAll(".card");
+    heroCards.forEach(card => {
+        card.style.cursor = "pointer";
+        card.addEventListener("click", (e) => {
+            if(e.target.tagName === "BUTTON") return;
+            const title = card.querySelector("h3")?.innerText || "";
+            let msg = "";
+            if(title.includes("Гагарин")) msg = "🚀 Теория: Гагарин доказал, что человек может жить и работать в невесомости. Начало пилотируемой космонавтики.";
+            else if(title.includes("Леонов")) msg = "👨‍🚀 Теория выхода в космос: подвиг Леонова позволил создать современные скафандры.";
+            else if(title.includes("Армстронг")) msg = "🌕 Теория лунной программы: Сатурн-5 — инженерный шедевр, доставивший людей на Луну.";
+            else if(title.includes("Терешкова")) msg = "👩‍🚀 Теория женской космонавтики: полёт Терешковой открыл дорогу женщинам в космос.";
+            else msg = "⭐ Изучай космос вместе с нашим телескопом и Алгоритмикой!";
+            alert(msg);
+        });
+    });
+
+    // начальный стиль
+    window.addEventListener("DOMContentLoaded", () => {
+        factDisplay.innerHTML = "🌠 Нажмите кнопку для случайной теории о ракетах, космонавтах и телескопе! 🛸";
+    });
+</script>
+</body>
+</html>
